@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link rel="stylesheet" href="css/estilos.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700&display=swap"
+    rel="stylesheet">
+  <title>Nuestros clientes</title>
+  <link rel="icon" href="img/descarga.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .destacados {
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(135deg, #ffffff, #f3f4f6);
+      border-radius: 14px;
+    }
+
+    .destacados h2 {
+      font-size: 34px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #4d841f;
+      position: relative;
+      display: inline-block;
+    }
+
+
+    .destacados p {
+      max-width: 800px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+      font-size: 18px;
+      color: #555;
+    }
+
+    .logos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      justify-content: center;
+      justify-items: center;
+      gap: 60px;
+      list-style: none;
+      padding: 0;
+      margin: 0 auto;
+      max-width: 1200px;
+    }
+
+    .logos li {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.6s ease-out;
+      width: 100%;
+      max-width: 180px;
+
+    }
+
+    .logos li.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .logos img {
+      max-width: 120px;
+      height: auto;
+      object-fit: contain;
+      filter: grayscale(100%) brightness(90%);
+      transition: transform 0.3s, filter 0.3s;
+    }
+
+    .logos img:hover {
+      filter: grayscale(0%) brightness(100%);
+      transform: scale(1.1);
+    }
+
+    .logo-card[data-group] {
+      cursor: pointer;
+    }
+
+    /* Modal general */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Contenido del modal */
+    .modal-content {
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      width: 80%;
+      max-width: 900px;
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 20px;
+      color: #4d841f;
+    }
+
+    .modal-logos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 20px;
+    }
+
+    .modal-logos img {
+      max-width: 100px;
+      margin: auto;
+      transition: transform 0.3s;
+    }
+
+    .modal-logos img:hover {
+      transform: scale(1.1);
+    }
+
+    /* Botón cerrar */
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* 🔹 Responsive especial para móviles */
+    @media (max-width: 768px) {
+      .logos {
+        grid-template-columns: repeat(2, 1fr);
+        /* 👉 2 columnas centradas */
+        gap: 20px;
+      }
+
+      .logos li {
+        max-width: 100%;
+        /* 👉 que ocupen todo el ancho disponible */
+        padding: 15px;
+      }
+
+      .logos img {
+        max-width: 140px;
+        /* 👉 logos un poco más grandes en móvil */
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logos {
+        gap: 15px;
+      }
+
+      .logos img {
+        max-width: 120px;
+        /* 👉 ajustamos para pantallas muy pequeñas */
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div>
+      <strong><span><a href="tel:915456799"><i class="fas fa-phone-alt"></i> 915 456 799</a></span></strong>
+            <strong><span><a href="mailto:info@grupomagarest.com"><i class="fas fa-envelope"></i>  info@grupomagarest.com</a></span></strong>
+      <div>
+        <div class="redes-sociales">
+          <a href="https://www.facebook.com/grupomagarest/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/company/grupo-magarest?trk=top_nav_home" target="_blank"><i
+              class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/GRUPOMAGAREST" target="_blank"><i class="fab fa-x"></i></a>
+        </div>
+
+      </div>
+    </div>
+
+    <nav>
+      <ol>
+        <li>
+          <h1>
+            <h1><a href="Principal.html"><img src="img/images-Artguru.png" alt=" Logo Grupo Magarest"></a></h1>
+          </h1>
+        </li>
+        <li><a href="Proyecto.html">PROYECTOS</a></li>
+        <li><a href="Nuestros servicios.html">¿QUE HACEMOS?</a></li>
+        <li><a href="Clientes.html">CLIENTES</a></li>
+        <li><a href="Contacto.html">CONTACTO</a></li>
+        <li><a href="Empleo.html">EMPLEO</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <section class="destacados">
+    <h2>Nuestros Clientes Destacados</h2>
+    <p>Trabajamos con grandes franquicias y empresas líderes en distintos sectores.</p>
+
+    <ul class="logos">
+
+      <li>
+        <div class="logo-card" data-group="alsea"><img src="img/alsea.png" alt="Alsea">
+          <p>Alsea</p>
+        </div>
+      </li>
+      <li>
+        <div class="logo-card" data-group="amrest"><img src="img/amrest.png" alt="Amrest">
+          <p>Amrest</p>
+        </div>
+      </li>
+      <li>
+        <div class="logo-card" data-group="foodbox"><img src="img/foodbox.png" alt="Foodbox">
+          <p>Foodbox</p>
+        </div>
+      </li>
+
+      <li>
+        <div class="logo-card"><img src="img/burger.png" alt="Burger King">
+          <p>Burger King</p>
+        </div>
+      </li>
+
+      <li>
+        <div class="logo-card"><img src="img/brasayleña.png" alt="Brasayleña">
+          <p>Brasayleña</p>
+        </div>
+      </li>
+
+
+      <li>
+        <div class="logo-card"><img src="img/krisoy kreme.png" alt="Krispy Kreme">
+          <p>Krispy Kreme</p>
+        </div>
+      </li>
+
+      <li>
+        <div class="logo-card"><img src="img/faborit.png" alt="Faborit">
+          <p>Faborit</p>
+        </div>
+      </li>
+
+      <li>
+        <div class="logo-card"><img src="img/saona.png" alt="Saona">
+          <p>Saona</p>
+        </div>
+      </li>
+
+      <li>
+        <div class="logo-card"><img src="img/hawkers.png" alt="Hawkers">
+          <p>Hawkers</p>
+        </div>
+      </li>
+      <li>
+        <div class="logo-card"><img src="img/basic fit.jpg" alt="Basic Fit">
+          <p>Basic-Fit</p>
+        </div>
+      </li>
+
+      <li>
+        <div class="logo-card"><img src="img/parques reunidos.jpg" alt="Parques Reunidos">
+          <p>Parques Reunidos</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <!-- Modo -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3 id="modal-title"></h3>
+      <div id="modal-logos" class="modal-logos"></div>
+    </div>
+  </div>
+
+  </section>
+
+  </section>
+  <footer class="footer-reducido">
+    <div class="footer-contenido">
+      <div class="footer-logo">
+        <img src="img/logo-blaco.png" alt="Grupo Magarest" />
+      </div>
+
+      <div class="footer-bloque">
+        <h4>DIRECCIÓN</h4>
+        <p>C/Puerto Somosierra 17, Nave 14</p>
+        <p>28935 – Móstoles (Madrid)</p>
+      </div>
+      <div class="footer-bloque">
+        <h4>CONTACTO</h4>
+        <p>Telf: 915456799</p>
+        <p>info@grupomagarest.com</p>
+      </div>
+
+      <div class="footer-bloque">
+        <h4>SÍGUENOS EN NUESTRAS REDES</h4>
+        <p class="redes">
+          <a href="https://www.facebook.com/grupomagarest/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/company/grupo-magarest?trk=top_nav_home" target="_blank"><i
+              class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/GRUPOMAGAREST" target="_blank"><i class="fab fa-x"></i></a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-copy">
+       &copy; 2025 Grupo Magarest - Todos los derechos reservados -
+      <a id="docs" href="Aviso legal.html">Aviso Legal</a> | <a id="docs" href="Politica de privacidad.html">Política de Privacidad</a>
+    </div>
+  </footer>
+  <button id="btn-to-top" title="Subir al principio"><i class="fas fa-arrow-up"></i></button>
+  <script>
+    const logos = document.querySelectorAll(".logos li");
+
+    function showOnScroll() {
+      const triggerBottom = window.innerHeight * 0.9;
+      logos.forEach((logo, index) => {
+        const boxTop = logo.getBoundingClientRect().top;
+        if (boxTop < triggerBottom) {
+          setTimeout(() => {
+            logo.classList.add("visible");
+          }, index * 100); // 🔹 efecto “uno por uno”
+        }
+      });
+    }
+
+    window.addEventListener("scroll", showOnScroll);
+    window.addEventListener("load", showOnScroll);
+
+    // Obtiene el botón
+    const btnToTop = document.getElementById("btn-to-top");
+
+    // Cuando el usuario se desplaza 20px desde la parte superior, muestra el botón
+    window.onscroll = function () {
+      scrollFunction();
+    };
+
+    function scrollFunction() {
+      if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+        btnToTop.style.display = "block";
+      } else {
+        btnToTop.style.display = "none";
+      }
+    }
+
+    // Cuando el usuario hace clic en el botón, se desplaza al principio
+    btnToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+
+    // Definimos los grupos
+    const grupos = {
+      alsea: [
+        { name: "Foster´s Hollywood", img: "img/foster.png" },
+        { name: "Vips", img: "img/vips.png" },
+        { name: "Ginos", img: "img/ginos.png" },
+        { name: "Domino´s Pizza", img: "img/dominos.png" },
+        { name: "Starbucks", img: "img/starbucks.png" }
+      ],
+      amrest: [
+        { name: "KFC", img: "img/kfc.jpg" },
+        { name: "La Tagliatella", img: "img/tagliatella.png" }
+      ],
+      foodbox: [
+        { name: "Santa Gloria", img: "img/santa glorua.png" },
+        { name: "Lateral", img: "img/lateral.png" },
+        { name: "Vezzo", img: "img/vezzo.png" }
+      ]
+    };
+
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalLogos = document.getElementById("modal-logos");
+    const closeBtn = document.querySelector(".close");
+
+    // Evento click en cada logo principal con data-group
+    document.querySelectorAll(".logo-card[data-group]").forEach(card => {
+      card.addEventListener("click", () => {
+        const group = card.getAttribute("data-group");
+        if (grupos[group]) {
+          modalTitle.textContent = "Clientes de " + group.toUpperCase();
+          modalLogos.innerHTML = grupos[group]
+            .map(g => `<div><img src="${g.img}" alt="${g.name}"><p>${g.name}</p></div>`)
+            .join("");
+          modal.style.display = "flex";
+        }
+      });
+    });
+
+    // Cerrar modal
+    closeBtn.onclick = () => modal.style.display = "none";
+    window.onclick = e => { if (e.target === modal) modal.style.display = "none"; };
+  </script>
+</body>
+
+</html>

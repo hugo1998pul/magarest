@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link rel="stylesheet" href="css/estilos.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700&display=swap"
+    rel="stylesheet">
+  <title>Proyectos</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="img/descarga.png">
+  <style>
+    .projects-gallery {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .projects-gallery h1 {
+      text-align: center;
+      font-size: 3.5rem;
+      /* 🚀 Título más grande y audaz */
+      font-weight: 800;
+      color: #4d841f;
+      /* Color de texto claro */
+      margin-bottom: 20px;
+      padding-top: 80px;
+      animation: fadeInDown 1s ease-out;
+      /* Animación de aparición */
+    }
+
+    .projects-gallery p {
+      font-size: 1.2rem;
+      color: #666;
+      margin-bottom: 40px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 400px;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: contain;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card-content {
+      padding: 20px;
+      text-align: left;
+    }
+
+    .card-content h3 {
+      font-size: 1.5rem;
+      margin: 0 0 5px 0;
+
+    }
+
+    .card-content p {
+      font-size: 1rem;
+      color: #777;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div>
+      <strong><span><a href="tel:915456799"><i class="fas fa-phone-alt"></i> 915 456 799</a></span></strong>
+      <strong><span><a href="mailto:info@grupomagarest.com"><i class="fas fa-envelope"></i>
+            info@grupomagarest.com</a></span></strong>
+      <div>
+        <div class="redes-sociales">
+          <a href="https://www.facebook.com/grupomagarest/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/company/grupo-magarest?trk=top_nav_home" target="_blank"><i
+              class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/GRUPOMAGAREST" target="_blank"><i class="fab fa-x"></i></a>
+        </div>
+
+      </div>
+    </div>
+
+    <nav>
+      <ol>
+        <li>
+          <h1>
+            <h1><a href="Principal.html"><img src="img/images-Artguru.png" alt=" Logo Grupo Magarest"></a></h1>
+          </h1>
+        </li>
+        <li><a href="Proyecto.html">PROYECTOS</a></li>
+        <li><a href="Nuestros servicios.html">¿QUE HACEMOS?</a></li>
+        <li><a href="Clientes.html">CLIENTES</a></li>
+        <li><a href="Contacto.html">CONTACTO</a></li>
+        <li><a href="Empleo.html">EMPLEO</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main class="projects-gallery">
+    <h1>Nuestro Portfolio de Proyectos</h1>
+
+    <p>Explora nuestras obras más destacadas y déjate inspirar por lo que podemos crear juntos.</p>
+
+    <div class="project-grid">
+      <div class="project-card" id="franquicias">
+        <img src="img/nuevo logo foster.jpg" alt="Reforma de Cocina">
+        <div class="card-content">
+          <h3>Foster´s Hollywood</h3>
+          <p>Alsea</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="img/vips.png" alt="Reforma de Apartamento">
+        <div class="card-content">
+          <h3>Vips</h3>
+          <p>Alsea</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="img/ginos.png" alt="Obra Nueva de Vivienda">
+        <div class="card-content">
+          <h3>Ginos</h3>
+          <p>Alsea</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="img/dominos.png" alt="Reforma de Baño">
+        <div class="card-content">
+          <h3>Domino´s Pizza</h3>
+          <p>Alsea</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="img/starbucks.png" alt="Rehabilitación de Edificio">
+        <div class="card-content">
+          <h3>Starbucks</h3>
+          <p>Alsea</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="img/nuevo logo KFC.jpg" alt="Diseño de Oficina">
+        <div class="card-content">
+          <h3>KFC</h3>
+          <p>AMREST</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="img/tagliatella.png " alt="Ampliación de Chalet">
+        <div class="card-content">
+          <h3>La Tagliatella </h3>
+          <p>AMREST</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="img/santa glorua.png" alt="Reforma Exterior de Fachada">
+        <div class="card-content">
+          <h3>Santa Gloria</h3>
+          <p>Foodbox</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="img/lateral.png" alt="Reforma de Restaurante">
+        <div class="card-content">
+          <h3>Lateral</h3>
+          <p>Foodbox</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="img/nuevo logo vezz.png" alt="Jardinería y Paisajismo">
+        <div class="card-content">
+          <h3>Vezzo</h3>
+          <p>Foodbox</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="img/brasayleña.png" alt="Rehabilitación de Edificio">
+        <div class="card-content">
+          <h3>Brasayleña</h3>
+          <p>Cadena de comida Rápida típica brasileña</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="img/burger.png" alt="Rehabilitación de Edificio">
+        <div class="card-content">
+          <h3>Burger King</h3>
+          <p>Cadena de comida Rápida</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="img/krisoy kreme.png" alt="Rehabilitación de Edificio">
+        <div class="card-content">
+          <h3>Krispy Kreme</h3>
+          <p>Franquicia de Estados Unidos</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="img/nuevo logo basic-fit.png" alt="Basic Fit">
+        <div class="card-content">
+          <h3>Basic-Fit</h3>
+          <p> Franquicia de Gimnasios</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="img/faborit.png" alt="Faborit">
+        <div class="card-content">
+          <h3>Faborit</h3>
+          <p>Cafeterías</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="img/hawkers.png" alt="Saona">
+        <div class="card-content">
+          <h3>Hawkers</h3>
+          <p>Tiendas de gafas de sol</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="img/saona.png" alt="Saona">
+        <div class="card-content">
+          <h3>Saona</h3>
+          <p>Restaurante</p>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="img/parques reunidos.jpg" alt="Parques Reunidos">
+        <div class="card-content">
+          <h3>Parques Reunidos</h3>
+          <p>Parques de atraccioness</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="call-to-action">
+    <h3>¿Te gusta lo que ves?</h3>
+    <p>Hagamos realidad tu próximo proyecto.</p>
+    <a href="Contacto.html" class="cta-button">Pide tu presupuesto ahora</a>
+  </div>
+
+
+  <footer class="footer-reducido">
+    <div class="footer-contenido">
+      <div class="footer-logo">
+        <img src="img/logo-blaco.png" alt="Grupo Magarest" />
+      </div>
+      <div class="footer-bloque">
+        <h4>DIRECCIÓN</h4>
+        <p>C/Puerto Somosierra 17, Nave 14</p>
+        <p>28935 – Móstoles (Madrid)</p>
+      </div>
+      <div class="footer-bloque">
+        <h4>CONTACTO</h4>
+        <p>Telf: 915456799</p>
+        <p>info@grupomagarest.com</p>
+      </div>
+      <div class="footer-bloque">
+        <h4>SÍGUENOS EN NUESTRAS REDES</h4>
+        <p class="redes">
+          <a href="https://www.facebook.com/grupomagarest/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/company/grupo-magarest?trk=top_nav_home" target="_blank"><i
+              class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/GRUPOMAGAREST" target="_blank"><i class="fab fa-x"></i></a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-copy">
+       &copy; 2025 Grupo Magarest - Todos los derechos reservados -
+      <a id="docs" href="Aviso legal.html">Aviso Legal</a> | <a id="docs" href="Politica de privacidad.html">Política de Privacidad</a>
+    </div>
+  </footer>
+  <button id="btn-to-top" title="Subir al principio"><i class="fas fa-arrow-up"></i></button>
+  <script>
+    // Obtiene el botón
+    const btnToTop = document.getElementById("btn-to-top");
+
+    // Cuando el usuario se desplaza 20px desde la parte superior, muestra el botón
+    window.onscroll = function () {
+      scrollFunction();
+    };
+
+    function scrollFunction() {
+      if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+        btnToTop.style.display = "block";
+      } else {
+        btnToTop.style.display = "none";
+      }
+    }
+
+    // Cuando el usuario hace clic en el botón, se desplaza al principio
+    btnToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  </script>
+</body>
+
+</html>

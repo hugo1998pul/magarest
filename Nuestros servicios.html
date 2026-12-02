@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link rel="stylesheet" href="css/estilos.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700&display=swap"
+    rel="stylesheet">
+  <title>Nuestros Servicios</title>
+  <link rel="icon" href="img/descarga.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* Estilos para el contenedor de la cuadrícula */
+.Negocio {
+    display: grid;
+    /* Ajuste para que se muestren 3 o 4 columnas en escritorios */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 155px;
+    padding: 60px 80px;
+    animation: fadeInUp 1.5s ease-out;
+}
+
+/* Estilos de cada tarjeta de servicio */
+.service-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+/* Efecto al pasar el ratón */
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-color: #447E17;
+}
+
+/* Estilos para el contenido de texto */
+.service-card h3 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #447E17;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    padding: 0 20px;
+    letter-spacing: 0.5px;
+}
+
+.service-card p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #555;
+    padding: 0 25px;
+    flex-grow: 1;
+}
+
+/* Estilos para la imagen */
+.service-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    margin-top: 20px;
+    transition: transform 0.4s ease;
+}
+
+.service-card:hover img {
+    transform: scale(1.03);
+}
+
+
+    /*  Animaciones */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+  <header>
+    <div>
+      <strong><span><a href="tel:915456799"><i class="fas fa-phone-alt"></i> 915 456 799</a></span></strong>
+            <strong><span><a href="mailto:info@grupomagarest.com"><i class="fas fa-envelope"></i>  info@grupomagarest.com</a></span></strong>
+      <div>
+        <div class="redes-sociales">
+          <a href="https://www.facebook.com/grupomagarest/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/company/grupo-magarest?trk=top_nav_home" target="_blank"><i
+              class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/GRUPOMAGAREST" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        </div>
+
+      </div>
+    </div>
+
+    <nav>
+      <ol>
+        <li>
+          <h1>
+            <h1><a href="Principal.html"><img src="img/images-Artguru.png" alt=" Logo Grupo Magarest"></a></h1>
+          </h1>
+        </li>
+        <li><a href="Proyecto.html">PROYECTOS</a></li>
+        <li><a href="Nuestros servicios.html">¿QUE HACEMOS?</a></li>
+        <li><a href="Clientes.html">CLIENTES</a></li>
+        <li><a href="Contacto.html">CONTACTO</a></li>
+        <li><a href="Empleo.html">EMPLEO</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <h2>Nuestros Servicios </h2>
+  <div class="Negocio">
+    <div class="service-card">
+      <h3>CONSTRUCCIÓN</h3>
+      <p>Como pilar fundamental del Grupo, ofrecemos soluciones integrales para proyectos comerciales (incluyendo
+        franquicias), residenciales (viviendas), oficinas e instalaciones industriales.</p>
+      <img src="img/contruccion.jpg" alt="Construcción">
+    </div>
+
+    <div class="service-card">
+      <h3>ARQUITECTURA Y URBANISMO</h3>
+      <p>"La arquitectura es el juego aprendido, correcto y magnífico de las formas ensambladas en la luz." — Le
+        Corbusier. Nos impulsa una profunda pasión por la arquitectura. Nuestra vasta experiencia, forjada en
+        proyectos de pequeña, mediana y gran escala a nivel nacional e internacional, nos permite materializar
+        visiones con maestría.</p>
+      <img src="img/ARQUITECTURA Y URBANISMO.jpg" alt="ARQUITECTURA Y URBANISMO">
+    </div>
+
+    <div class="service-card">
+      <h3>REFORMAS E INTERIORISMO</h3>
+      <p>Lejos de la rutina, nuestro motor es innovar, diseñar y transformar. Cada proyecto es un nuevo reto que
+        asumimos con pasión y creatividad, buscando la exclusividad en cada detalle. Así, garantizamos que la reforma
+        de su vivienda sea única, reflejando su estilo y cumpliendo con sus expectativas.</p>
+      <img src="img/REFORMAS E INTERIORISMO.jpg" alt="REFORMAS E INTERIORISMO">
+    </div>
+
+    <div class="service-card">
+      <h3>RESTAURACIÓN</h3>
+      <p>Los inmuebles evolucionan con el tiempo, y con ellos, la necesidad de actualización. Respondemos a este
+        desafío aportando soluciones expertas, fusionando la visión arquitectónica con la excelencia constructiva para
+        transformar y optimizar sus propiedades.</p>
+      <img src="img/RESTAURACIÓN.jpg" alt="RESTAURACIÓN">
+    </div>
+
+    <div class="service-card">
+      <h3>PROMOCIÓN Y CONSTRUCCIÓN DE VIVIENDAS UNIFAMILIARES</h3>
+      <p>Contamos con una vasta experiencia y un equipo profesional altamente cualificado, experto en todas las áreas
+        de la construcción. Una vez definidos los detalles, podrás despreocuparte por completo hasta la entrega de
+        llaves.</p>
+      <img src="img/PROMOCIÓN Y CONSTRUCCIÓN DE VIVIENDAS UNIFAMILIARES.jpg"
+        alt="PROMOCIÓN Y CONSTRUCCIÓN DE VIVIENDAS UNIFAMILIARES">
+    </div>
+
+    <div class="service-card">
+      <h3>CONSULTORÍA Y TRAMITACIÓN</h3>
+      <p>Ofrecemos un servicio de asesoría integral a nuestros clientes, avalado por años de experiencia en el sector.
+        Nos encargamos de toda la gestión y tramitación necesaria para la correcta ejecución de cada proyecto que
+        realizamos.</p>
+      <img src="img/CONSULTORÍA Y TRAMITACIÓN.jpg" alt="CONSULTORÍA Y TRAMITACIÓN">
+    </div>
+
+    <div class="service-card">
+      <h3>MANTENIMIENTO</h3>
+      <p>Para asegurar la longevidad y el mejor estado de su propiedad, disponemos de un servicio especializado de
+        mantenimiento y puesta a punto. Este abarca desde locales comerciales y oficinas hasta viviendas particulares.
+      </p>
+      <img src="img/mantenimiento.jpg" alt="MANTENIMIENTO">
+    </div>
+
+    <div class="service-card">
+      <h3>DIRECCIÓN DE OBRA</h3>
+      <p>Ofrecemos un servicio integral de dirección de obra. Nuestro equipo de profesionales expertos se encarga de
+        la supervisión y control, liberando al cliente de cualquier preocupación durante la ejecución del proyecto.
+      </p>
+      <img src="img/DIRECCIÓN DE OBRA.jpg" alt="DIRECCIÓN DE OBRA">
+    </div>
+  </div>
+  <footer class="footer-reducido">
+    <div class="footer-contenido">
+      <div class="footer-logo">
+        <img src="img/logo-blaco.png" alt="Grupo Magarest" />
+      </div>
+      <div class="footer-bloque">
+        <h4>DIRECCIÓN</h4>
+        <p>C/Puerto Somosierra 17, Nave 14</p>
+        <p>28935 – Móstoles (Madrid)</p>
+      </div>
+      <div class="footer-bloque">
+        <h4>CONTACTO</h4>
+        <p>Telf: 915456799</p>
+        <p>info@grupomagarest.com</p>
+      </div>
+      <div class="footer-bloque">
+        <h4>SÍGUENOS EN NUESTRAS REDES</h4>
+        <p class="redes">
+          <a href="https://www.facebook.com/grupomagarest/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/company/grupo-magarest?trk=top_nav_home" target="_blank"><i
+              class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/GRUPOMAGAREST" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-copy">
+       &copy;2025 Grupo Magarest - Todos los derechos reservados -
+      <a id="docs" href="Aviso legal.html">Aviso Legal</a> | <a id="docs" href="Politica de privacidad.html">Política de Privacidad</a>
+    </div>
+  </footer>
+  <button id="btn-to-top" title="Subir al principio"><i class="fas fa-arrow-up"></i></button>
+  <script>
+     // Obtiene el botón
+const btnToTop = document.getElementById("btn-to-top");
+
+// Cuando el usuario se desplaza 20px desde la parte superior, muestra el botón
+window.onscroll = function() {
+    scrollFunction();
+};
+
+function scrollFunction() {
+    if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+        btnToTop.style.display = "block";
+    } else {
+        btnToTop.style.display = "none";
+    }
+}
+
+// Cuando el usuario hace clic en el botón, se desplaza al principio
+btnToTop.addEventListener('click', () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
+  </script>
+
+</body>
+
+</html>

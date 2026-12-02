@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700&display=swap"
+        rel="stylesheet">
+    <title> Contacto</title>
+    <link rel="icon" href="img/descarga.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos para la sección de contacto */
+        .contact-innovative-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        /* Contenedor principal del diseño de tarjeta */
+        .contact-card-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 0;
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        /* Estilos para la columna de información de contacto */
+        .contact-info-column {
+            background-color: #447E17;
+            color: #fff;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-info-column h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .contact-info-column p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .contact-details-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .contact-details-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .contact-details-list li i {
+            font-size: 1.2rem;
+            margin-right: 15px;
+            margin-top: 5px;
+            color: #fff;
+        }
+
+        .contact-details-list strong {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .contact-details-list p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .contact-details-list a {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .map-container {
+            margin-top: 40px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /*  Estilos para la columna del formulario */
+        .contact-form-column {
+            padding: 50px;
+        }
+
+        .contact-form-column h3 {
+            font-size: 2rem;
+            color: #447E17;
+            margin-bottom: 30px;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .contact-form label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            color: #555;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #447E17;
+            box-shadow: 0 0 0 3px rgba(68, 126, 23, 0.2);
+        }
+
+        /* Estilo para el botón de enviar */
+        .submit-btn-contact {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #447E17;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .submit-btn-contact:hover {
+            background-color: #5d9124;
+            transform: translateY(-3px);
+        }
+
+        /* Estilos para los checkbox y radio buttons (sección inferior) */
+        .form-bottom-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-checkbox-group label,
+        .form-radio-group label {
+            font-weight: normal;
+            font-size: 0.95rem;
+            color: #555;
+            display: block;
+        }
+
+        .form-radio-group p {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .form-checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .form-checkbox-group input {
+            margin-right: 10px;
+        }
+
+        /* Media Queries para diseño responsivo */
+        @media (max-width: 992px) {
+            .contact-card-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info-column {
+                padding: 40px;
+            }
+        }
+
+        
+
+        /* Media Queries para diseño responsivo */
+        @media (max-width: 992px) {
+            .contact-card-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info-column {
+                padding: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div>
+            <strong><span><a href="tel:915456799"><i class="fas fa-phone-alt"></i> 915 456 799</a></span></strong>
+            <strong><span><a href="mailto:info@grupomagarest.com"><i class="fas fa-envelope"></i>  info@grupomagarest.com</a></span></strong>
+            <div>
+                <div class="redes-sociales">
+                    <a href="https://www.facebook.com/grupomagarest/" target="_blank"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.linkedin.com/company/grupo-magarest?trk=top_nav_home" target="_blank"><i
+                            class="fab fa-linkedin-in"></i></a>
+                    <a href="https://x.com/GRUPOMAGAREST" target="_blank"><i class="fab fa-x"></i></a>
+                </div>
+
+            </div>
+        </div>
+        <nav>
+            <ol>
+                <li>
+                    <h1>
+                        <h1><a href="Principal.html"><img src="img/images-Artguru.png" alt=" Logo Grupo Magarest"></a>
+                        </h1>
+                    </h1>
+                </li>
+                <li><a href="Proyecto.html">PROYECTOS</a></li>
+                <li><a href="Nuestros servicios.html">¿QUE HACEMOS?</a></li>
+                <li><a href="Clientes.html">CLIENTES</a></li>
+                <li><a href="Contacto.html">CONTACTO</a></li>
+                <li><a href="Empleo.html">EMPLEO</a></li>
+            </ol>
+        </nav>
+    </header>
+    <section class="contact-innovative-section">
+        <div class="contact-card-container">
+            <div class="contact-info-column">
+                <h2>Cuentanos tu Proyecto</h2>
+                <p>Estamos listos para escucharte. Puedes encontrarnos en nuestras oficinas, contactarnos por teléfono o
+                    enviarnos un mensaje a través del formulario.</p>
+
+                <ul class="contact-details-list">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Nuestras Oficinas</strong>
+                            <p>
+                                <a href="https://maps.app.goo.gl/QUzsze9YamLWdLhP7" target="_blank">
+                                    C/ Puerto Somosierra 17, Nave 14<br>28935 - Móstoles (Madrid)
+                                </a>
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <strong>Teléfono</strong>
+                            <p><a href="tel:915456799">915 456 799</a></p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Correo Electrónico</strong>
+                            <p><a href="mailto:info@grupomagarest.com">info@grupomagarest.com</a></p>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3040.5549350548135!2d-3.87442932357487!3d40.35221805956258!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd418e5bed155ef1%3A0x4a210d4a4d7a229a!2sGrupo%20Magarest!5e0!3m2!1ses!2ses!4v1754293393117!5m2!1ses!2ses"
+                        width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+            <div class="contact-form-column">
+                <h3>Formulario de Contacto</h3>
+                <form action="#" id="formulario" class="contact-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="correo">Email</label>
+                        <input type="email" id="correo" name="correo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="6xxxxxxxx" maxlength="9"
+                            minlength="9" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="comentario">Comentario</label>
+                        <textarea name="comentario" id="comentario" rows="6" maxlength="200"></textarea>
+                    </div>
+
+                    <div class="form-bottom-section">
+                        <div class="form-checkbox-group">
+                            <input type="checkbox" id="privacidad" value="1" aria-invalid="false">
+                            <label for="privacidad">He leído y acepto la <a href="Politica de privacidad.html">política
+                                    de privacidad</a></label>
+                        </div>
+                        <div class="form-radio-group">
+                            <p>Acepto recibir información comercial sobre las ofertas y promociones de la empresa:</p>
+                            <input type="radio" id="Si" name="grupo" value="si">
+                            <label for="Si">Sí</label>
+                            <input type="radio" id="No" name="grupo" value="no" checked>
+                            <label for="No">No</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn-contact">Enviar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <h3>Información Legal y de Privacidad</h3>
+    <article class="legal-info">  
+        <div class="legal-container">
+            <p>
+                <b>Responsable del tratamiento:</b> Los datos tratados en el presente formulario, serán tratados por la
+                empresa
+                MAGAREST CONSTRUCCIONES SL con CIF B83369363 y domicilio en C ISLAS CANARIAS 1 CHALET 70 28660 BOADILLA
+                DEL MONTE
+                como Responsable del Tratamiento de los datos.
+            </p>
+            <p>
+                <b>Finalidad:</b> Le queremos informar que la finalidad de los datos recogidos es la gestión de usuarios
+                de la
+                página web, así como la gestión de comunicación electrónica.
+            </p>
+            <p>
+                <b>Legitimación:</b> consentimiento otorgado marcando la correspondiente casilla de verificación. Sus
+                datos
+                personales serán tratados en base a nuestra <a href="Politica de privacidad.html">política de
+                    privacidad</a>.
+            </p>
+            <p>
+                <b>Negativa otorgar el consentimiento:</b> El hecho de que no introduzcas los datos que aparecen
+                marcados como
+                obligatorios en el formulario tendrá como consecuencia la no atención de su solicitud.
+            </p>
+            <p>
+                <b>Destinatarios:</b> Sus datos no serán cedidos a ninguna empresa, salvo obligación legal.
+            </p>
+            <p>
+                <b>Derechos:</b> Puede acceder, rectificar y suprimir sus datos, portabilidad de los datos, limitación u
+                oposición a su tratamiento, derecho a no ser objeto de decisiones automatizadas, así como a obtener
+                información
+                clara y transparente sobre el tratamiento de sus datos, tal como se explica en la información adicional.
+            </p>
+            <p>
+                <b>Derecho a presentar una reclamación ante la Autoridad de Control (AEPD):</b> Desde MAGAREST
+                CONSTRUCCIONES
+                SL ponemos el máximo empeño para cumplir con la normativa de protección de datos dado que es el activo
+                más
+                valioso para nosotros. No obstante, le informamos que en caso de que usted entienda que sus derechos se
+                han
+                visto menoscabados, puede presentar una reclamación ante nuestro Delegado de Protección de Datos Gonzalo
+                Estúñiga o ante la Agencia Española de Protección de Datos (AEPD).
+            </p>
+            <p>
+                <b>Información adicional:</b> Puede consultar la información adicional y detallada sobre protección de
+                Datos en
+                nuestra página web:<a href="Principal.html"> www.grupomagarest.com</a>.
+            </p>
+        </div>
+    </article>
+
+    <footer class="footer-reducido">
+        <div class="footer-contenido">
+            <div class="footer-logo">
+                <img src="img/logo-blaco.png" alt="Grupo Magarest" />
+            </div>
+            <div class="footer-bloque">
+                <h4>DIRECCIÓN</h4>
+                <p>C/Puerto Somosierra 17, Nave 14</p>
+                <p>28935 – Móstoles (Madrid)</p>
+            </div>
+            <div class="footer-bloque">
+                <h4>CONTACTO</h4>
+                <p>Telf: 915456799</p>
+                <p>info@grupomagarest.com</p>
+            </div>
+            <div class="footer-bloque">
+                <h4>SÍGUENOS EN NUESTRAS REDES</h4>
+                <p class="redes">
+                    <a href="https://www.facebook.com/grupomagarest/" target="_blank"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.linkedin.com/company/grupo-magarest?trk=top_nav_home" target="_blank"><i
+                            class="fab fa-linkedin-in"></i></a>
+                    <a href="https://x.com/GRUPOMAGAREST" target="_blank"><i class="fab fa-x-twitter"></i></a>
+                </p>
+            </div>
+        </div>
+        <div class="footer-copy">
+            &copy; 2025 Grupo Magarest - Todos los derechos reservados -
+            <a id="docs" href="Aviso legal.html">Aviso Legal</a> | <a id="docs" href="Politica de privacidad.html">Política de
+                Privacidad</a>
+        </div>
+    </footer>
+    <button id="btn-to-top" title="Subir al principio"><i class="fas fa-arrow-up"></i></button>
+   
+    <script>
+        // Obtiene el botón
+        const btnToTop = document.getElementById("btn-to-top");
+
+        // Cuando el usuario se desplaza 20px desde la parte superior, muestra el botón
+        window.onscroll = function () {
+            scrollFunction();
+        };
+
+        function scrollFunction() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                btnToTop.style.display = "block";
+            } else {
+                btnToTop.style.display = "none";
+            }
+        }
+
+        // Cuando el usuario hace clic en el botón, se desplaza al principio
+        btnToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+
+</html>

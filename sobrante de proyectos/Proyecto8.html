@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link rel="stylesheet" href="css/estilos.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700&display=swap"
+    rel="stylesheet">
+  <title>Prueba Proyecto</title>
+  <link rel="icon" href="img/descarga.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Estilos generales para el layout de la página */
+main {
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+}
+h2{
+  color: rgba(244,174,105,255);
+}
+
+/* Estilos para el contenedor de la intro */
+.project-intro {
+  text-align: center;
+  padding: 0px 70px 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.intro-content h2 {
+  font-size: 3.8rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.intro-content p {
+  font-size: 1.4rem;
+  color: #6c757d;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* 🚀 Estilos para el Carrusel a Pantalla Completa (ACTUALIZADO) */
+.carrusel-full-screen {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.carrusel-slides {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+.carrusel-slide {
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carrusel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 🚀 Estilos de los botones de navegación */
+.carrusel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255, 255, 255, 0.6);
+  border: none;
+  padding: 15px;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.carrusel-btn:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.carrusel-btn i {
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.prev-btn {
+  left: 20px;
+}
+
+.next-btn {
+  right: 20px;
+}
+
+/* Estilos para la sección de texto y datos (GRID) */
+.project-details-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 80px;
+  max-width: 1200px;
+  margin: 0 auto 80px;              
+  padding: 0 20px;
+}
+
+.project-text h3 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 25px;
+  color: #1a1a1a;
+  position: relative;
+}
+
+.project-text h3::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background-color: #007bff;
+}
+
+.project-text p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  color: #555;
+}
+
+.project-metadata {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.project-data-card {
+  background-color: #f8f9fa;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  width: 100%;
+}
+
+.project-data-card h4 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #007bff;
+  margin-bottom: 25px;
+}
+
+.project-data-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.project-data-card li {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.project-data-card li strong {
+  font-weight: 700;
+  color: #333;
+}
+
+/* Media Queries para diseño responsivo */
+@media (max-width: 992px) {
+  .project-details-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .intro-content h2 {
+    font-size: 2.8rem;
+  }
+  .intro-content p {
+    font-size: 1.1rem;
+  }
+}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div>
+      <strong><span><a href="tel:915456799"><i class="fas fa-phone-alt"></i> 915 456 799</a></span></strong>
+            <strong><span><a href="mailto:info@grupomagarest.com"><i class="fas fa-envelope"></i>  info@grupomagarest.com</a></span></strong>
+      <div>
+        <div class="redes-sociales">
+          <a href="https://www.facebook.com/grupomagarest/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/company/grupo-magarest?trk=top_nav_home" target="_blank"><i
+              class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/GRUPOMAGAREST" target="_blank"><i class="fab fa-x"></i></a>
+        </div>
+
+      </div>
+    </div>
+
+    <nav>
+      <ol>
+        <li>
+          <h1>
+            <h1><a href="Principal.html"><img src="img/images-Artguru.png" alt=" Logo Grupo Magarest"></a></h1>
+          </h1>
+        </li>
+        <li><a href="Proyecto.html">PROYECTOS</a></li>
+        <li><a href="Nuestros servicios.html">¿QUE HACEMOS?</a></li>
+        <li><a href="Clientes.html">CLIENTES</a></li>
+        <li><a href="Contacto.html">CONTACTO</a></li>
+        <li><a href="Empleo.html">EMPLEO</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main>
+  <section class="carrusel-full-screen">
+    <div class="carrusel-slides">
+      <div class="carrusel-slide">
+          <img src="img/santa.png" alt="Imagen del proyecto 1">
+      </div>
+      <div class="carrusel-slide">
+          <img src="img/Magarest-Fosters-Hollywood-1.jpg" alt="Imagen del proyecto 2">
+      </div>
+      <div class="carrusel-slide">
+          <img src="img/Magarest-Fosters-Hollywood-5.jpg" alt="Imagen del proyecto 3">
+      </div>
+      <div class="carrusel-slide">
+          <img src="img/ginos.png" alt="Imagen del proyecto 4">
+      </div>
+    </div>
+    <button class="carrusel-btn prev-btn" aria-label="Anterior">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <button class="carrusel-btn next-btn" aria-label="Siguiente">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </section>
+
+  <section class="project-intro">
+    <div class="intro-content">
+      <h2>Santa Gloria</h2>
+      <p>Cafetería, panadería y pastelería</p>
+    </div>
+  </section>
+
+  <section class="project-details-grid">
+    <div class="project-text">
+      <div class="challenge-solution">
+        <h2>Lo que hicimos</h2>
+                    <p>En este proyecto, nos encargamos de la **reforma integral de un restaurante**, transformando por completo el espacio para modernizarlo y adaptarlo a las nuevas necesidades del cliente. Nuestra labor incluyó desde la obra civil y las instalaciones hasta los acabados, garantizando un resultado de alta calidad y listo para su funcionamiento inmediato.</p>
+                </div>
+      </div>
+    </div>
+    <div class="project-metadata">
+      <div class="project-data-card">
+        <h4>Datos del Proyecto</h4>
+        <ul>
+          <li><strong>Cliente:</strong> FoodBox</li>
+          <li><strong>Ubicación:</strong> Madrid</li>
+          <li><strong>Año:</strong> 2025</li>
+          <li><strong>Servicios:</strong> obra nueva como renovación y cambio de imagen.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+  
+  <nav class="project-navigation">
+    <a href="Proyecto7.html" class="prev-project">
+      &laquo; Proyecto Anterior
+    </a>
+    <a href="proyectos.html" class="back-to-gallery">
+      Volver a Proyectos
+    </a>
+    <a href="Proyecto9.html" class="next-project">
+      Proyecto Siguiente &raquo;
+    </a>
+  </nav>
+  <footer class="footer-reducido">
+    <div class="footer-contenido">
+      <div class="footer-logo">
+        <img src="img/images-Artguru.png" alt="Grupo Magarest" />
+      </div>
+      <div class="footer-bloque">
+        <h4>DIRECCIÓN</h4>
+        <p>C/Puerto Somosierra 17, Nave 14</p>
+        <p>28935 – Móstoles (Madrid)</p>
+      </div>
+      <div class="footer-bloque">
+        <h4>CONTACTO</h4>
+        <p>Telf: 915456799</p>
+        <p>info@grupomagarest.com</p>
+      </div>
+      <div class="footer-bloque">
+        <h4>SÍGUENOS EN NUESTRAS REDES</h4>
+        <p class="redes">
+          <a href="https://www.facebook.com/grupomagarest/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/company/grupo-magarest?trk=top_nav_home" target="_blank"><i
+              class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/GRUPOMAGAREST" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-copy">
+      © 2025 Grupo Magarest - Todos los derechos reservados -
+      <a href="Aviso legal.html">Aviso Legal</a> | <a href="Politica de privacidad.html">Política de Privacidad</a>
+    </div>
+  </footer>
+  <button id="btn-to-top" title="Subir al principio"><i class="fas fa-arrow-up"></i></button>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const carruselSlides = document.querySelector('.carrusel-slides');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+    const slides = document.querySelectorAll('.carrusel-slide');
+    
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+
+    function updateCarousel() {
+        const offset = -currentIndex * 100;
+        carruselSlides.style.transform = `translateX(${offset}%)`;
+    }
+
+    nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateCarousel();
+    });
+
+    prevBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+        updateCarousel();
+    });
+}); 
+
+
+
+ // Obtiene el botón
+const btnToTop = document.getElementById("btn-to-top");
+
+// Cuando el usuario se desplaza 20px desde la parte superior, muestra el botón
+window.onscroll = function() {
+    scrollFunction();
+};
+
+function scrollFunction() {
+    if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+        btnToTop.style.display = "block";
+    } else {
+        btnToTop.style.display = "none";
+    }
+}
+
+// Cuando el usuario hace clic en el botón, se desplaza al principio
+btnToTop.addEventListener('click', () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
+  </script>
+</body>
+
+</html>

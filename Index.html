@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <link rel="stylesheet" href="css/estilos.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700&display=swap"
+    rel="stylesheet">
+  <title>Grupo Magarest</title>
+  <link rel="icon" href="img/descarga.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* Estilos de la sección "¿Quiénes somos?" */
+    .quienes-somos {
+      max-width: 1400px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+
+    .quienes-somos h2 {
+      text-align: center;
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+
+    }
+
+    /* Nuevo: Diseño asimétrico con Flexbox */
+    .quienes-somos-contenido {
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      align-items: flex-start;
+    }
+
+    @media (min-width: 992px) {
+      .quienes-somos-contenido {
+        flex-direction: row;
+      }
+    }
+
+    .quienes-somos-texto {
+      flex: 2;
+    }
+
+    .quienes-somos-texto p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    .quienes-somos-texto p strong {
+      color: #447E17;
+    }
+
+    /* Nuevo: Diseño de galería en Grid para un efecto asimétrico */
+    .quienes-somos-galeria {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .quienes-somos-galeria {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .quienes-somos-galeria {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quienes-somos-galeria img {
+      width: 70%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .quienes-somos-galeria img:hover {
+      transform: scale(1.05);
+    }
+
+    .quienes-somos-texto img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 30px auto;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .lista-servicios {
+      list-style-type: none;
+      padding: 0;
+      font-size: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .lista-servicios li {
+      background-color: #e9ecef;
+      padding: 8px 15px;
+      border-radius: 20px;
+      color: #495057;
+      font-weight: 600;
+    }
+
+    /* Estilos de la sección "Nuestros Clientes Destacados" */
+    .clientes-destacados {
+      text-align: center;
+      background-color: #f8f9fa;
+      padding: 35px 20px;
+    }
+
+    .clientes-destacados h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 55px;
+    }
+
+    .logos {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      /* Distribuye el espacio entre los elementos */
+      justify-content: space-around;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .logos li {
+      /* ¡CORREGIDO! Controla el ancho de cada columna para que haya tres por fila */
+      flex-basis: 30%;
+      text-align: center;
+      font-size: 1rem;
+      color: #555;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 10px;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+    }
+
+    .logos li:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .imagen-container {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      /* Altura del contenedor para que la imagen se vea bien */
+      height: 120px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .logos img {
+      /* La imagen ocupará todo el ancho disponible, pero su altura máxima será 100px */
+      max-width: 100%;
+      max-height: 100px;
+      /* Ajusta la imagen sin distorsionarla, manteniendo su proporción */
+      object-fit: scale-down;
+      filter: grayscale(100%) brightness(1.2);
+      opacity: 0.7;
+      transition: all 0.4s ease-in-out;
+    }
+
+    .logos li:hover img {
+      filter: grayscale(0%) brightness(1);
+      opacity: 1;
+    }
+
+    .logos li>span {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #495057;
+      display: block;
+      transition: color 0.3s ease;
+      margin-top: 15px;
+    }
+
+    .texto-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .logos li.mostrar-texto .texto-overlay {
+      opacity: 1;
+    }
+
+    .logos li.mostrar-texto img {
+      filter: grayscale(0%) brightness(0.5);
+    }
+
+    /* Estilos de la sección "Que Ofrecemos..."  */
+    .section-servicios-moderna {
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #447e17, #34495e);
+      color: #f0f6fc;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-servicios-moderna::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      left: -50px;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(9, 39, 107, 0.1) 0%, rgb(101, 136, 60) 105%);
+      animation: background-pulse 20s infinite;
+    }
+
+    .servicios-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .servicios-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .servicios-header h2 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+      color: white;
+
+    }
+
+    .servicios-header p {
+      font-size: 1.2rem;
+      color: white;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+    }
+
+    .servicio-card {
+      background-color: #161b22;
+      border-radius: 20px;
+      border: 1px solid #30363d;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      padding: 30px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .servicio-card:hover {
+      transform: translateY(-20px) scale(1.05);
+      box-shadow: 0 25px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .servicio-card h3 {
+      font-size: 1.6rem;
+      color: rgb(101, 136, 60);
+      margin-bottom: 15px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+    }
+
+    .servicio-card p {
+      font-size: 1rem;
+      color: #c9d1d9;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .servicio-card img {
+      max-width: 80px;
+      height: auto;
+      margin-bottom: 20px;
+      filter: invert(1);
+    }
+
+    @keyframes background-pulse {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.2);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div>
+      <strong><span><a href="tel:915456799"><i class="fas fa-phone-alt"></i> 915 456 799</a></span></strong>
+      <strong><span><a href="mailto:info@grupomagarest.com"><i class="fas fa-envelope"></i>
+            info@grupomagarest.com</a></span></strong>
+      <div>
+        <div class="redes-sociales">
+          <a href="https://www.facebook.com/grupomagarest/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/company/grupo-magarest?trk=top_nav_home" target="_blank"><i
+              class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/GRUPOMAGAREST" target="_blank"><i class="fab fa-x"></i></a>
+        </div>
+
+      </div>
+    </div>
+    <nav>
+      <ol>
+        <li>
+          <h1>
+            <h1><a href="Principal.html"><img src="img/images-Artguru.png" alt=" Logo Grupo Magarest"></a></h1>
+          </h1>
+        </li>
+        <li><a href="Proyecto.html">PROYECTOS</a></li>
+        <li><a href="Nuestros servicios.html">¿QUE HACEMOS?</a></li>
+        <li><a href="Clientes.html">CLIENTES</a></li>
+        <li><a href="Contacto.html">CONTACTO</a></li>
+        <li><a href="Empleo.html">EMPLEO</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main>
+    <section class="quienes-somos">
+      <h2>¿Quiénes somos?</h2>
+      <div class="quienes-somos-contenido">
+        <div class="quienes-somos-texto">
+          <p><strong>Grupo Magarest</strong> es una empresa de construcción líder en España, con una trayectoria de más
+            de dos décadas. Nos hemos especializado en ofrecer soluciones integrales para la restauración, la
+            implementación de franquicias y la obra menor.</p>
+          <p>Nuestra historia comenzó en el año <strong>2000</strong> con la fundación de <strong>Magar S.L.</strong> En
+            <strong>2002</strong>, nos expandimos como <strong>Magarest Construcciones S.L.</strong>, en el
+            <strong>2015</strong> se creo <strong>Angoal construcciones y proyectos</strong> consolidándonos
+            como una de las empresas de referencia a nivel nacional en diseño, construcción, gestión y rehabilitación.
+          </p>
+          <p>Con el objetivo de adaptarnos a la evolución del mercado y a las nuevas necesidades del sector, nació
+            <strong>Grupo Magarest.</strong> A través de la incorporación de nuevas empresas y departamentos
+            especializados, hoy ofrecemos un servicio completo para afrontar cualquier reto.
+          </p>
+          <p>Nuestros servicios incluyen:</p>
+
+          <ul class="lista-servicios">
+            <li>Construcción y Rehabilitación.</li>
+            <li>Consultoría y asesoramiento.</li>
+            <li>Implementación de franquicias.</li>
+            <li>Promoción.</li>
+            <li>Tramitación.</li>
+            <li>Arquitectura.</li>
+            <li>Diseño urbano.</li>
+            <li>Diseño de interiores y Decoración.</li>
+            <li>Diseño gráfico.</li>
+          </ul>
+
+          <p>Sabemos que para una empresa es tan vital gestionar su negocio con eficacia como expandirse con garantías
+            de éxito. Por ello, Grupo Magarest, gracias a un equipo profesional y a una estructura empresarial sólida,
+            garantiza los mejores resultados, el cumplimiento de los plazos y la máxima calidad en diseño y
+            construcción. Nos especializamos en proyectos <strong>llave en mano</strong>, donde hemos desarrollado un
+            sistema integral que asegura la excelencia de principio a fin.</p>
+          <img src="img/Proceso desarollo integral.jpg" alt="Diagrama del proceso de desarrollo integral de proyectos">
+          <p>Ofrecemos a nuestros clientes la tranquilidad de saber que, una vez iniciado el proyecto, pueden hacer su
+            seguimiento a través de nuestros departamentos sin preocupaciones.</p>
+          <p>Hemos trabajado para importantes cadenas y franquicias del sector, como <strong>Foster´s Hollywood, Vips,
+              Gino´s , Starbucks , Dominos Pizza, La Tagliatella ,KFC , Brasayleña ,Faborit ,Santa Gloria , Lateral ,
+              Vezzo, Saona, Krispy Kreme, Burger King, Hawkers , Basic Fit</strong>,
+            entre otros.</p>
+          <p>Todos ellos han depositado su confianza en nuestra empresa, valorando nuestra constante innovación en el
+            diseño y nuestro escrupuloso respeto por la perfecta ejecución de cada obra, entendiendo el impacto directo
+            que esto tiene en la imagen final de sus proyectos.</p>
+        </div>
+        <div class="quienes-somos-galeria">
+          <img src="img/magarest.jpg" alt="Fachada de la empresa Magarest">
+          <img src="img/oficinas.jpg" alt="Oficinas de la empresa Magarest">
+          <img src="img/home-mapa.jpg" alt="mapa construcciones realizadas">
+        </div>
+      </div>
+    </section>
+
+    <section class="clientes-destacados">
+      <h2>Nuestros Clientes Destacados</h2>
+      <ul class="logos">
+        <li>
+          <div class="imagen-container">
+            <img src="img/alsea.png" alt="Logo de Alsea">
+            <span class="texto-overlay">Vips , <br> Gino´s, Starbucks, Dominos`s</span>
+          </div>
+          <span>Alsea</span>
+        </li>
+        <li>
+          <div class="imagen-container">
+            <img src="img/Amrest.png" alt="Logo Amrest">
+            <span class="texto-overlay">KFC ,<br> La Tagliatella</span>
+          </div>
+          <Span>Amrest</Span>
+        </li>
+        <li>
+          <div class="imagen-container">
+            <img src="img/Foodbox.png" alt="Logo Foodbox">
+            <span class="texto-overlay">Santa Gloria, Lateral, Vezzo</span>
+          </div>
+          <Span>Foodbox</Span>
+        </li>
+        <li><img src="img/brasayleña.png" alt="Logo de Brasayleña"><span>Brasayleña</span></li>
+        <li><img src="img/burger.png" alt="Logo de Burger King">Burger King</li>
+        <li><img src="img/krisoy kreme.png" alt="Logo de Krispy Kreme"><span>Krispy Kreme</span></li>
+        <li><img src="img/basic fit.jpg" alt="Logo de BasicFit"><span>BasicFit</span></li>
+        <li><img src="img/hawkers.png" alt="Logo de Hawkers"><span>Hawkers</span></li>
+        <li><img src="img/faborit.png" alt="Logo de Hawkers"><span>Faborit</span></li>
+        <li><img src="img/saona.png" alt="Logo de Hawkers"><span>Saona</span></li>
+        <li><img src="img/parques reunidos.jpg" alt="Logo de Hawkers"><span>Parques Reunidos</span></li>
+      </ul>
+    </section>
+
+    <section class="section-servicios-moderna">
+      <div class="servicios-container">
+        <div class="servicios-header">
+          <h2>QUE OFRECEMOS A NUESTROS CLIENTES:</h2>
+          <p>Con el paso de los años el Grupo se ha consolidado hasta ser una de las empresas líderes en el sector,
+            creando una filosofía propia que nos lleva a dar un gran servicio a nuestros clientes.</p>
+        </div>
+        <div class="servicios-grid">
+          <div class="servicio-card">
+            <h3>AMPLIA EXPERIENCIA</h3>
+            <p>Magarest es un equipo profesional experimentado, origen de una larga tradición familiar, conocedor de la
+              praxis constructiva en todas sus áreas y un referente de calidad en su sector, con mas de <b>500 obras</b>
+              de construcción.</p>
+          </div>
+          <div class="servicio-card">
+            <img src="img/icon-calidad.png" alt="icono calidad">
+            <h3>CALIDAD Y GARANTIA</h3>
+            <p>Somos una empresa solvente y segura, con casi 20 años de experiencia en el sector. Nuestro objetivo
+              prioritario es ofrecerte un producto y servicio de alta calidad, adaptado a tus necesidades, y que su
+              resultado, hable por nosotros.</p>
+          </div>
+          <div class="servicio-card">
+            <h3>TRATO PERSONALIZADO</h3>
+            <p>Tenemos una atención personalizada con cada uno de nuestros clientes, donde dispondrá de un técnico
+              especializado durante todo el trascurso de la obra.</p>
+          </div>
+          <div class="servicio-card">
+            <img src="img/icon-garantia.png" alt="icono garantia">
+            <h3>GARANTIA DE PLAZOS</h3>
+            <p>Tenemos gran cuidado con la planificación de la obra para asi poder cumplir de los plazos que hayan sido
+              estipulados al inicio, para tener su proyecto <b>finalizado lo antes posible.</b></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <br>
+  </main>
+  <footer class="footer-reducido">
+    <div class="footer-contenido">
+      <div class="footer-logo">
+        <img src="img/logo-blaco.png" alt="Grupo Magarest" />
+      </div>
+      <div class="footer-bloque">
+        <h4>DIRECCIÓN</h4>
+        <p>C/Puerto Somosierra 17, Nave 14</p>
+        <p>28935 – Móstoles (Madrid)</p>
+      </div>
+      <div class="footer-bloque">
+        <h4>CONTACTO</h4>
+        <p>Telf: 915456799</p>
+        <p>info@grupomagarest.com</p>
+      </div>
+      <div class="footer-bloque">
+        <h4>SÍGUENOS EN NUESTRAS REDES</h4>
+        <p class="redes">
+          <a href="https://www.facebook.com/grupomagarest/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.linkedin.com/company/grupo-magarest?trk=top_nav_home" target="_blank"><i
+              class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/GRUPOMAGAREST" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-copy">
+      &copy; 2025 Grupo Magarest - Todos los derechos reservados -
+      <a id="docs" href="Aviso legal.html">Aviso Legal</a> | <a id="docs" href="Politica de privacidad.html">Política de
+                Privacidad</a>
+    </div>
+  </footer>
+  <button id="btn-to-top" title="Subir al principio"><i class="fas fa-arrow-up"></i></button>
+  <script>
+    // Obtiene el botón
+    const btnToTop = document.getElementById("btn-to-top");
+
+    // Cuando el usuario se desplaza 20px desde la parte superior, muestra el botón
+    window.onscroll = function () {
+      scrollFunction();
+    };
+
+    function scrollFunction() {
+      if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+        btnToTop.style.display = "block";
+      } else {
+        btnToTop.style.display = "none";
+      }
+    }
+
+    // Cuando el usuario hace clic en el botón, se desplaza al principio
+    btnToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    // Selecciona solo los logos que tienen el contenedor de imagen
+    const logosConOverlay = document.querySelectorAll('.logos li .imagen-container');
+    let temporizador;
+
+    logosConOverlay.forEach(logo => {
+      logo.addEventListener('click', () => {
+        // Limpia cualquier temporizador anterior
+        clearTimeout(temporizador);
+
+        // Añade la clase al elemento padre li
+        logo.parentElement.classList.add('mostrar-texto');
+
+        // Inicia un temporizador que ocultará el texto después de 3 segundos
+        temporizador = setTimeout(() => {
+          logo.parentElement.classList.remove('mostrar-texto');
+        }, 3000);
+      });
+    });
+
+  </script>
+</body>
+
+</html>
